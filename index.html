@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator Baja Lapangan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 10px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .hasil {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🔧 Kalkulator Baja</h2>
+
+<!-- PLAT -->
+<div class="card">
+  <h3>Plat Besi</h3>
+  Panjang (m): <input id="p">
+  Lebar (m): <input id="l">
+  Tebal (mm): <input id="t">
+  <button onclick="hitungPlat()">Hitung</button>
+  <div class="hasil">Berat: <span id="hasilPlat"></span> kg</div>
+</div>
+
+<!-- PIPA -->
+<div class="card">
+  <h3>Pipa Besi</h3>
+  Diameter luar (mm): <input id="d">
+  Tebal (mm): <input id="tp">
+  Panjang (m): <input id="pp">
+  <button onclick="hitungPipa()">Hitung</button>
+  <div class="hasil">Berat: <span id="hasilPipa"></span> kg</div>
+</div>
+
+<!-- H BEAM -->
+<div class="card">
+  <h3>H-Beam</h3>
+
+  Pilih ukuran:
+  <select id="hbeam">
+    <option value="">-- pilih ukuran --</option>
+    <option value="17.2">H 100 x 100</option>
+    <option value="21.3">H 125 x 125</option>
+    <option value="31.5">H 150 x 150</option>
+    <option value="49.9">H 200 x 200</option>
+    <option value="66.0">H 250 x 250</option>
+    <option value="94.5">H 300 x 300</option>
+    <option value="124">H 350 x 350</option>
+    <option value="172">H 400 x 400</option>
+    <option value="218">H 450 x 450</option>
+    <option value="283">H 500 x 500</option>
+  </select>
+
+  Panjang (m):
+  <input id="hb_p">
+
+  <button onclick="hitungHBeam()">Hitung</button>
+  <div class="hasil">Berat: <span id="hasilHBeam"></span> kg</div>
+</div>
+
+<!-- I BEAM -->
+<div class="card">
+  <h3>I-Beam</h3>
+
+  Pilih ukuran:
+  <select id="ibeam">
+    <option value="">-- pilih ukuran --</option>
+    <option value="10.6">I 75</option>
+    <option value="13.0">I 100</option>
+    <option value="16.9">I 125</option>
+    <option value="24.6">I 150</option>
+    <option value="33.9">I 175</option>
+    <option value="36.9">I 200</option>
+    <option value="49.5">I 250</option>
+    <option value="66.2">I 300</option>
+    <option value="94.0">I 350</option>
+    <option value="121">I 400</option>
+    <option value="150">I 450</option>
+    <option value="185">I 500</option>
+  </select>
+
+  Panjang (m):
+  <input id="ib_p">
+
+  <button onclick="hitungIBeam()">Hitung</button>
+  <div class="hasil">Berat: <span id="hasilIBeam"></span> kg</div>
+</div>
+
+<script>
+// PLAT
+function hitungPlat() {
+  let p = document.getElementById("p").value;
+  let l = document.getElementById("l").value;
+  let t = document.getElementById("t").value;
+  let hasil = p * l * t * 7.85;
+  document.getElementById("hasilPlat").innerText = hasil.toFixed(2);
+}
+
+// PIPA
+function hitungPipa() {
+  let d = document.getElementById("d").value;
+  let t = document.getElementById("tp").value;
+  let p = document.getElementById("pp").value;
+  let hasil = 0.02466 * (d - t) * t * p;
+  document.getElementById("hasilPipa").innerText = hasil.toFixed(2);
+}
+
+// H BEAM (tanpa input kg/m)
+function hitungHBeam() {
+  let bm = document.getElementById("hbeam").value;
+  let p = document.getElementById("hb_p").value;
+  let hasil = bm * p;
+  document.getElementById("hasilHBeam").innerText = hasil.toFixed(2);
+}
+
+// I BEAM (tanpa input kg/m)
+function hitungIBeam() {
+  let bm = document.getElementById("ibeam").value;
+  let p = document.getElementById("ib_p").value;
+  let hasil = bm * p;
+  document.getElementById("hasilIBeam").innerText = hasil.toFixed(2);
+}
+</script>
+
+</body>
+</html>
